@@ -59,7 +59,7 @@ class App(ctk.CTk):
         self.port_frame = ctk.CTkFrame(self.sidebar_frame, fg_color="transparent")
         self.port_frame.grid(row=6, column=0, padx=20, pady=(0, 10), sticky="ew")
         
-        self.port_var = ctk.BooleanVar(value=True)
+        self.port_var = ctk.BooleanVar(value=False)
         self.port_checkbox = ctk.CTkCheckBox(self.port_frame, text="", variable=self.port_var, width=24, command=self.toggle_port_entry)
         self.port_checkbox.pack(side="left", padx=(0, 5))
         
@@ -376,7 +376,7 @@ class App(ctk.CTk):
                 self.port_entry.delete(0, "end")
                 if s['port']:
                     self.port_entry.insert(0, s['port'])
-                    self.port_checkbox.select()
+                    #self.port_checkbox.select()
                 else:
                     self.port_checkbox.deselect()
                 self.toggle_port_entry()
